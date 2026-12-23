@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f6efe2;
+  --cream-deep: #ede2cf;
+  --paper: #fffdf8;
+  --paper-warm: #fbf5e9;
+  --red: #9e1b24;
+  --red-bright: #b8222d;
+  --red-dark: #6f1018;
+  --asphalt: #33363b;
+  --asphalt-dark: #25282c;
+  --beige: #dcccb3;
+  --beige-dark: #c5b193;
+  --brown: #6c5749;
+  --brown-light: #8f7a6a;
+  --ink: #322823;
+  --gold: #c69a4b;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  color: var(--ink);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 252, 245, 0.85) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(214, 194, 165, 0.42) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .27 0 0 0 .065 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23paper)'/%3E%3C/svg%3E");
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+.font-serif-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-hand {
+  font-family: "Caveat", cursive;
+}
+
+.font-racing {
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+/* Textured vintage stationery surface */
+.stationery-paper {
+  color: var(--ink);
+  background-color: var(--paper-warm);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(244, 234, 216, 0.25) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .48 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)'/%3E%3C/svg%3E");
+  border: 1px solid rgba(197, 177, 147, 0.55);
+  box-shadow:
+    0 1px 2px rgba(74, 52, 36, 0.08),
+    0 14px 34px -16px rgba(74, 52, 36, 0.26);
+}
+
+/* Flat, unfolded physical stationery letter sheet — matte, fibrous, warm cream */
+.letter-sheet-paper {
+  color: var(--ink);
+  background-color: #f7efe0;
+  background-image:
+    radial-gradient(ellipse at 20% 16%, rgba(252, 247, 236, 0.65) 0%, transparent 56%),
+    radial-gradient(ellipse at 84% 86%, rgba(212, 192, 158, 0.38) 0%, transparent 54%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(168, 146, 114, 0.03) 0px,
+      rgba(168, 146, 114, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(168, 146, 114, 0.025) 0px,
+      rgba(168, 146, 114, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='letterGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .21 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23letterGrain)'/%3E%3Ccircle cx='24' cy='40' r='0.75' fill='%23856b4d' opacity='0.26'/%3E%3Ccircle cx='148' cy='28' r='0.55' fill='%23785f44' opacity='0.22'/%3E%3Ccircle cx='88' cy='124' r='0.8' fill='%23917759' opacity='0.24'/%3E%3Ccircle cx='172' cy='158' r='0.6' fill='%237e6549' opacity='0.22'/%3E%3Ccircle cx='48' cy='176' r='0.65' fill='%23785f44' opacity='0.22'/%3E%3Cpath d='M16 76 q14 -3 26 2 M128 102 q18 4 30 -2 M64 22 q12 3 22 -1' stroke='%23947b5f' stroke-width='0.5' fill='none' opacity='0.22'/%3E%3C/svg%3E");
+  border: 1px solid rgba(186, 163, 130, 0.78);
+  box-shadow:
+    inset 0 0 22px rgba(204, 182, 148, 0.28),
+    inset 0 -2px 6px rgba(164, 138, 102, 0.16),
+    0 2px 4px rgba(60, 42, 28, 0.12),
+    0 12px 24px -8px rgba(54, 36, 24, 0.2),
+    0 26px 52px -18px rgba(46, 30, 20, 0.34);
+}
+
+/* Physical printed photograph frame */
+.printed-photo-frame {
+  color: var(--ink);
+  background-color: #fdfaf2;
+  background-image:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.65) 0%, rgba(239, 230, 212, 0.28) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='pg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .48 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23pg)'/%3E%3C/svg%3E");
+  border: 1px solid rgba(206, 191, 168, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px rgba(54, 38, 26, 0.14),
+    0 14px 28px -12px rgba(48, 32, 20, 0.32);
+}
+
+.printed-photo-frame-lifted {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 8px 18px rgba(42, 28, 18, 0.18),
+    0 32px 64px -14px rgba(34, 22, 14, 0.48);
+}
+
+/* Polaroid scrapbook card surface */
+.polaroid-frame {
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .32 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23f)'/%3E%3C/svg%3E");
+  border: 1px solid rgba(212, 198, 178, 0.65);
+  box-shadow:
+    0 2px 5px rgba(64, 44, 30, 0.09),
+    0 14px 28px -12px rgba(64, 44, 30, 0.25);
+}
+
+/* Primary racing-red vintage button */
+.btn-racing {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, var(--red-bright) 0%, var(--red) 100%);
+  color: var(--paper);
+  font-family: "Barlow Condensed", sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.78rem 2rem;
+  border-radius: 4px;
+  border: 1px solid var(--red-dark);
+  box-shadow:
+    0 2px 0 var(--red-dark),
+    0 10px 22px -10px rgba(111, 16, 24, 0.55);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-racing:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 4px 0 var(--red-dark),
+    0 14px 26px -10px rgba(111, 16, 24, 0.6);
+}
+
+.btn-racing:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    0 1px 0 var(--red-dark),
+    0 6px 14px -8px rgba(111, 16, 24, 0.5);
+}
+
+.btn-racing:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* Subtle secondary button */
+.btn-paper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--paper-warm);
+  color: var(--brown);
+  border: 1px solid var(--beige-dark);
+  border-radius: 9999px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 4px 14px -8px rgba(74, 52, 36, 0.25);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-paper:hover {
+  transform: translateY(-1px);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* Washi tape strip */
+.washi-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(220, 200, 168, 0.72) 0 6px,
+    rgba(235, 221, 196, 0.72) 6px 12px
+  );
+  border-left: 1px dashed rgba(150, 125, 95, 0.35);
+  border-right: 1px dashed rgba(150, 125, 95, 0.35);
+  box-shadow: 0 2px 4px rgba(74, 52, 36, 0.08);
+  pointer-events: none;
+}
+
+.washi-tape-red {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(176, 56, 66, 0.32) 0 6px,
+    rgba(226, 198, 174, 0.65) 6px 12px
+  );
+}
+
+/* Animated waving checkered & red flags */
+.checkered-flag {
+  background: conic-gradient(
+      var(--ink) 25%,
+      var(--paper) 0 50%,
+      var(--ink) 0 75%,
+      var(--paper) 0
+    )
+    0 0 / 16px 16px;
+  width: 68px;
+  height: 44px;
+  border-radius: 2px;
+  transform-origin: left center;
+  box-shadow:
+    inset 10px 0 12px -6px rgba(0, 0, 0, 0.28),
+    inset -16px 0 14px -8px rgba(255, 255, 255, 0.45),
+    0 6px 12px -4px rgba(50, 40, 35, 0.28);
+}
+
+.racing-red-flag {
+  background: linear-gradient(135deg, var(--red-bright), var(--red));
+  width: 68px;
+  height: 44px;
+  border-radius: 2px;
+  transform-origin: left center;
+  box-shadow:
+    inset 10px 0 12px -6px rgba(0, 0, 0, 0.25),
+    inset -14px 0 14px -8px rgba(255, 255, 255, 0.22),
+    0 6px 12px -4px rgba(111, 16, 24, 0.32);
+}
+
+.wave-flag {
+  animation: waveFlag 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes waveFlag {
+  0% {
+    transform: skewY(-2deg) scaleX(1);
+  }
+  100% {
+    transform: skewY(7deg) scaleX(0.93);
+  }
+}
+
+/* Custom subtle scrollbar for the circuit viewport */
+.track-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.track-scroll::-webkit-scrollbar-track {
+  background: rgba(220, 204, 179, 0.35);
+  border-radius: 999px;
+}
+.track-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 117, 101, 0.45);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-flag {
+    animation: none;
+  }
+}
