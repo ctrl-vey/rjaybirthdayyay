@@ -1,22 +1,52 @@
 /**
- * Lightweight Web Audio controller for gentle music-box ambience and soft chimes.
+ * Lightweight Web Audio controller for gentle music-box ambience, Happy Birthday song, and soft chimes.
  * Audio is OFF by default and only starts on explicit user interaction.
  */
 
 const MELODY_NOTES = [
-  // Gentle waltz-like warm major pentatonic / birthday-inspired music-box notes (Hz)
-  { f: 392.0, d: 0.65 }, // G4
-  { f: 440.0, d: 0.65 }, // A4
-  { f: 493.88, d: 0.9 }, // B4
-  { f: 587.33, d: 1.1 }, // D5
-  { f: 523.25, d: 0.7 }, // C5
-  { f: 493.88, d: 0.7 }, // B4
-  { f: 440.0, d: 1.1 }, // A4
-  { f: 392.0, d: 0.7 }, // G4
-  { f: 329.63, d: 0.7 }, // E4
-  { f: 392.0, d: 0.9 }, // G4
-  { f: 493.88, d: 1.2 }, // B4
-  { f: 440.0, d: 1.3 }, // A4
+  { f: 392.0, d: 0.65 },
+  { f: 440.0, d: 0.65 },
+  { f: 493.88, d: 0.9 },
+  { f: 587.33, d: 1.1 },
+  { f: 523.25, d: 0.7 },
+  { f: 493.88, d: 0.7 },
+  { f: 440.0, d: 1.1 },
+  { f: 392.0, d: 0.7 },
+  { f: 329.63, d: 0.7 },
+  { f: 392.0, d: 0.9 },
+  { f: 493.88, d: 1.2 },
+  { f: 440.0, d: 1.3 },
+]
+
+const HAPPY_BIRTHDAY_NOTES = [
+  { f: 392.0, d: 0.34 },
+  { f: 392.0, d: 0.24 },
+  { f: 440.0, d: 0.52 },
+  { f: 392.0, d: 0.52 },
+  { f: 523.25, d: 0.52 },
+  { f: 493.88, d: 0.95 },
+
+  { f: 392.0, d: 0.34 },
+  { f: 392.0, d: 0.24 },
+  { f: 440.0, d: 0.52 },
+  { f: 392.0, d: 0.52 },
+  { f: 587.33, d: 0.52 },
+  { f: 523.25, d: 0.95 },
+
+  { f: 392.0, d: 0.34 },
+  { f: 392.0, d: 0.24 },
+  { f: 783.99, d: 0.52 },
+  { f: 659.25, d: 0.52 },
+  { f: 523.25, d: 0.52 },
+  { f: 493.88, d: 0.52 },
+  { f: 440.0, d: 0.9 },
+
+  { f: 698.46, d: 0.34 },
+  { f: 698.46, d: 0.24 },
+  { f: 659.25, d: 0.52 },
+  { f: 523.25, d: 0.52 },
+  { f: 587.33, d: 0.52 },
+  { f: 523.25, d: 1.15 },
 ]
 
 class ScrapbookAudio {
@@ -25,6 +55,7 @@ class ScrapbookAudio {
     this.enabled = false
     this.timer = null
     this.step = 0
+    this.songTimers = []
   }
 
   ensureContext() {
@@ -63,7 +94,6 @@ class ScrapbookAudio {
     const note = MELODY_NOTES[this.step % MELODY_NOTES.length]
     this.step += 1
     this.playTone(note.f, note.d * 1.15, 0.022, 'triangle')
-    // Subtle soft harmonic shimmer
     this.playTone(note.f * 2, note.d * 0.7, 0.007, 'sine', 0.02)
     this.timer = window.setTimeout(() => this.scheduleNext(), note.d * 1000)
   }
@@ -74,11 +104,72 @@ class ScrapbookAudio {
       window.clearTimeout(this.timer)
       this.timer = null
     }
+    if (!this.enabled) {
+      this.stopSong()
+    }
     if (this.enabled) {
       this.ensureContext()
       this.playChime('toggle')
       this.timer = window.setTimeout(() => this.scheduleNext(), 450)
     }
+  }
+
+  stopSong() {
+    this.songTimers.forEach((id) => window.clearTimeout(id))
+    this.songTimers = []
+  }
+
+  playHappyBirthday(onComplete) {
+    this.stopSong()
+    this.ensureContext()
+    let offset = 0
+    HAPPY_BIRTHDAY_NOTES.forEach((note) => {
+      const id = window.setTimeout(() => {
+        this.playTone(note.f, note.d * 1.05, 0.045, 'triangle')
+        this.playTone(note.f * 2, note.d * 0.65, 0.012, 'sine', 0.015)
+      }, offset * 1000)
+      this.songTimers.push(id)
+      offset += note.d
+    })
+    if (onComplete) {
+      const doneId = window.setTimeout(onComplete, offset * 1000)
+      this.songTimers.push(doneId)
+    }
+  }
+
+  playConfettiPop() {
+    const ctx = this.ensureContext()
+    if (!ctx) return
+    const now = ctx.currentTime
+
+    // Crisp party-popper noise burst
+    const bufferSize = Math.floor(ctx.sampleRate * 0.18)
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
+    const data = buffer.getChannelData(0)
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25))
+    }
+    const noise = ctx.createBufferSource()
+    noise.buffer = buffer
+
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.frequency.setValueAtTime(1400, now)
+
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.14, now)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18)
+
+    noise.connect(filter)
+    filter.connect(gain)
+    gain.connect(ctx.destination)
+    noise.start(now)
+
+    // Bright celebratory sparkle notes
+    this.playTone(523.25, 0.35, 0.04, 'triangle', 0.02)
+    this.playTone(659.25, 0.4, 0.04, 'triangle', 0.07)
+    this.playTone(783.99, 0.45, 0.04, 'triangle', 0.12)
+    this.playTone(1046.5, 0.65, 0.045, 'sine', 0.18)
   }
 
   playChime(kind = 'checkpoint') {

@@ -296,3 +296,101 @@ img {
     animation: none;
   }
 }
+
+/* Smooth GPU-composited candle flame flicker & wind-blown animations */
+.candle-flame-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: candleFlicker 1.35s ease-in-out infinite;
+}
+
+.candle-flame-blow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: candleBlowAway 0.65s cubic-bezier(0.32, 0.05, 0.22, 1) forwards;
+}
+
+@keyframes candleFlicker {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1) rotate(-1.5deg);
+  }
+  25% {
+    transform: scaleX(0.95) scaleY(1.07) rotate(2deg);
+  }
+  50% {
+    transform: scaleX(1.03) scaleY(0.96) rotate(-1deg);
+  }
+  75% {
+    transform: scaleX(0.97) scaleY(1.05) rotate(1.8deg);
+  }
+}
+
+@keyframes candleBlowAway {
+  0% {
+    transform: translateX(0) skewX(0deg) scale(1, 1);
+    opacity: 1;
+  }
+  35% {
+    transform: translateX(6px) skewX(-28deg) scale(1.15, 0.82);
+    opacity: 0.95;
+  }
+  70% {
+    transform: translateX(16px) skewX(-46deg) scale(0.7, 0.45);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(26px) skewX(-58deg) scale(0.15, 0.1);
+    opacity: 0;
+  }
+}
+
+/* Slow left-to-right video reel marquee with hover pause */
+.video-marquee {
+  animation: videoMarquee 18s linear infinite;
+}
+
+.video-marquee-paused {
+  animation-play-state: paused;
+}
+
+@keyframes videoMarquee {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* Fabric bunting flag sway & side balloon gentle float */
+.bunting-flag-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: buntingSway 3.4s ease-in-out infinite;
+}
+
+@keyframes buntingSway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg) skewX(-1deg);
+  }
+  50% {
+    transform: rotate(2.8deg) skewX(1.2deg);
+  }
+}
+
+.balloon-sway {
+  transform-origin: bottom center;
+  animation: balloonFloat 4.8s ease-in-out infinite;
+}
+
+@keyframes balloonFloat {
+  0%,
+  100% {
+    transform: rotate(-2.2deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(2.4deg) scaleY(1.015);
+  }
+}
